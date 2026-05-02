@@ -1,0 +1,381 @@
+/* ========================================
+   MACOS DESKTOP MODE STYLES
+   ======================================== */
+
+/* Desktop Environment Container */
+.desktop-environment {
+    background-size: cover;
+    background-position: center;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    overflow: hidden;
+}
+
+/* ----------------------------------------
+   Top Menu Bar (macOS Style)
+   ---------------------------------------- */
+.gnome-top-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 28px;
+    /* Standard macOS height */
+    background: rgba(255, 255, 255, 0.35);
+    /* Light glass */
+    backdrop-filter: blur(25px) saturate(200%);
+    -webkit-backdrop-filter: blur(25px) saturate(200%);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 12px;
+    z-index: 20000;
+    /* Ensure on top */
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    color: #000;
+    font-size: 13px;
+    user-select: none;
+}
+
+[data-theme="dark"] .gnome-top-bar {
+    background: rgba(0, 0, 0, 0.45);
+    /* Dark glass */
+    color: #fff;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.top-bar-left,
+.top-bar-right {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    gap: 16px;
+}
+
+.top-bar-center {
+    display: none;
+    /* macOS clock is on the right */
+}
+
+/* Apple Icon / Menu Items */
+.system-menu-btn {
+    font-weight: 700;
+    cursor: default;
+}
+
+.menu-item {
+    font-weight: 500;
+    cursor: default;
+    opacity: 0.9;
+}
+
+.menu-item:hover {
+    opacity: 1;
+}
+
+.status-indicators {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-right: 8px;
+}
+
+.top-bar-clock {
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ----------------------------------------
+   Dock (macOS Style)
+   ---------------------------------------- */
+.gnome-dock {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: auto;
+    height: auto;
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    padding: 8px 10px;
+    display: flex;
+    align-items: flex-end;
+    /* Icons sit on bottom */
+    gap: 8px;
+    z-index: 10000;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s ease;
+}
+
+[data-theme="dark"] .gnome-dock {
+    background: rgba(30, 30, 30, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dock-container-inner {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.dock-separator {
+    width: 1px;
+    height: 36px;
+    background: rgba(0, 0, 0, 0.15);
+    margin: 0 2px;
+}
+
+[data-theme="dark"] .dock-separator {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.dock-item {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+    position: relative;
+    padding: 0;
+}
+
+.dock-item:hover {
+    transform: scale(1.15) translateY(-5px);
+}
+
+.dock-icon {
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+}
+
+/* macOS Icon Styles (Gradient/Glossy) */
+.mac-icon {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    background-size: cover;
+}
+
+.mac-icon-finder {
+    background: linear-gradient(180deg, #1d6dfc 0%, #6ab2ff 100%);
+}
+
+.mac-icon-launchpad {
+    background: linear-gradient(135deg, #aaa 0%, #ddd 100%);
+    position: relative;
+}
+
+/* Simulated Launchpad Grid */
+.mac-icon-launchpad::before {
+    content: '';
+    position: absolute;
+    width: 60%;
+    height: 60%;
+    background-image: radial-gradient(circle, #fff 2px, transparent 2.5px);
+    background-size: 8px 8px;
+}
+
+.mac-icon-safari {
+    background: white;
+    color: #1d6dfc;
+}
+
+.mac-icon-terminal {
+    background: #333;
+    border: 2px solid #555;
+}
+
+.mac-icon-folder {
+    background: linear-gradient(180deg, #6ec6ff 0%, #1a87ff 100%);
+}
+
+.dock-item svg {
+    width: 60%;
+    height: 60%;
+}
+
+/* Tooltips */
+.dock-item::after {
+    content: attr(title);
+    position: absolute;
+    top: -35px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+    color: black;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    white-space: nowrap;
+}
+
+[data-theme="dark"] .dock-item::after {
+    background: rgba(40, 40, 40, 0.8);
+    color: white;
+}
+
+.dock-item:hover::after {
+    opacity: 1;
+}
+
+/* ----------------------------------------
+   Desktop Icons
+   ---------------------------------------- */
+.desktop-icons {
+    top: 40px;
+    /* Below Top Bar */
+    right: 20px;
+    /* macOS icons align right typically, or user choice. User's screenshot had left. Staying left for now but styling properly */
+    left: 20px;
+    gap: 30px;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    height: calc(100vh - 100px);
+}
+
+.desktop-shortcut {
+    width: 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    text-align: center;
+}
+
+.desktop-shortcut .app-icon {
+    width: 64px !important;
+    height: 64px !important;
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.desktop-label {
+    font-size: 12px;
+    color: white;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+    font-weight: 600;
+    background: none;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.desktop-shortcut.selected .desktop-label {
+    background: rgba(0, 0, 100, 0.5);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2);
+}
+
+/* ----------------------------------------
+   Full Screen Launcher (Launchpad)
+   ---------------------------------------- */
+.gnome-app-launcher {
+    background: rgba(255, 255, 255, 0.3) !important;
+    backdrop-filter: blur(30px) !important;
+}
+
+[data-theme="dark"] .gnome-app-launcher {
+    background: rgba(0, 0, 0, 0.5) !important;
+}
+
+.app-item span {
+    color: #333;
+    font-weight: 500;
+}
+
+[data-theme="dark"] .app-item span {
+    color: #fff;
+}
+
+/* ----------------------------------------
+   Windows (macOS Style)
+   ---------------------------------------- */
+.desktop-window {
+    border-radius: 10px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.window-titlebar {
+    background: #f0f0f0;
+    /* Default light */
+    height: 28px;
+    min-height: 28px;
+    padding: 0 10px;
+    justify-content: center;
+    /* Title centered */
+    position: relative;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="dark"] .window-titlebar {
+    background: #333;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Traffic Lights */
+.window-controls {
+    position: absolute;
+    left: 10px;
+    display: flex;
+    gap: 8px;
+}
+
+.window-control-btn {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 0.5px solid rgba(0, 0, 0, 0.1);
+    padding: 0;
+    display: block;
+}
+
+.window-control-btn svg {
+    display: none;
+}
+
+/* Hide icons by default, show on hover if advanced */
+
+.window-control-btn.close {
+    background: #ff5f56;
+}
+
+.window-control-btn.minimize {
+    background: #ffbd2e;
+}
+
+.window-control-btn.maximize {
+    background: #27c93f;
+}
+
+.window-title {
+    font-size: 13px;
+    color: #333;
+    font-weight: 600;
+}
+
+[data-theme="dark"] .window-title {
+    color: #ddd;
+}
